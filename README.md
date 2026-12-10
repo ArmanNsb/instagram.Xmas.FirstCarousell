@@ -18,5 +18,9 @@ An Instagram-style preview of the 10-slide Christmas carousel (A Maison Christma
 
 Open `index.html` and edit the `POST` block near the top of the `<script>`:
 username, verified tick, avatar, likes, caption, and the list of slides.
-Each slide has one or more `versions`; add a second version to show a V1 / V2 switch on top of that slide.
+Each slide has one or more `versions`; a slide with two shows a small **A / B** switch in the top-left corner of the photo
+(slides 1, 5 and 8 have a B version). Each version can also have a `raw` file, the same photo without the final edit;
+the **Final / Raw** switch next to it changes every slide at once and is remembered in that browser.
+
+Files in `media/`: `slide01.jpg` … `slide10.jpg` (final), `slide01_raw.jpg` … (raw), and `slide01b.jpg`, `slide01b_raw.jpg` etc. for B versions.
 Put new files in `media/`. Videos should be H.264 MP4, 1080 × 1440, ideally under 15 MB each.

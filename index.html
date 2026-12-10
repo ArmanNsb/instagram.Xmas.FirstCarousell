@@ -12,7 +12,7 @@
 /* Layout: a dark stage holds one Instagram post (dark Instagram theme on purpose).
    Wide screens get the desktop post view (media left, comments panel right) sized to the window
    height; narrow screens and the "Phone" toggle get the mobile feed card. Slides with two
-   versions show a V1 / V2 switch under the post. A blurred copy of the current slide fills the stage. */
+   versions show a small A / B switch, and slides with a raw file a Final / Raw switch, in the top-left corner. A blurred copy of the current slide fills the stage. */
 :root{
   color-scheme:dark;
   --stage:#0e0e10; --stage-fg:#f2f2f2; --stage-muted:#a8a8ad; --chip:rgba(255,255,255,.10); --chip-hover:rgba(255,255,255,.16); --chip-on:#f2f2f2; --chip-on-fg:#121214;
@@ -39,13 +39,13 @@ button{font:inherit;color:inherit}
 .seg button:hover{background:var(--chip-hover)}
 .seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
 
-.vpick{position:absolute;top:12px;left:12px;z-index:5;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;
-  background:rgba(255,255,255,.92);color:#262626;box-shadow:0 2px 12px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.vpick-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5c5c5c}
-.vpick-btns{display:flex;gap:2px;background:rgba(38,38,38,.08);border-radius:999px;padding:2px}
-.vpick button{border:0;background:transparent;color:#262626;font-size:14px;font-weight:700;padding:7px 16px;border-radius:999px;cursor:pointer;min-width:48px}
-.vpick button:hover{background:rgba(38,38,38,.10)}
-.vpick button[aria-pressed="true"]{background:#262626;color:#fff}
+.vpick{position:absolute;top:10px;left:10px;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.vpick .vseg{display:flex;gap:1px;background:rgba(18,18,18,.62);border-radius:999px;padding:2px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.vpick button{border:0;background:transparent;color:rgba(255,255,255,.85);font-size:11px;font-weight:700;letter-spacing:.02em;
+  padding:4px 9px;border-radius:999px;cursor:pointer;line-height:1.2;min-width:26px}
+.vpick button:hover{background:rgba(255,255,255,.14)}
+.vpick button[aria-pressed="true"]{background:#fff;color:#121212}
 
 /* ---------- carousel ---------- */
 .media{position:relative;background:var(--ig-media);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -140,9 +140,11 @@ button{font:inherit;color:inherit}
 
 <script>
 /* ============ Post content: edit this block to change the post ============
-   Each slide has one or more versions. A slide with two or more versions shows a
-   V1 / V2 switch on top of the slide. type is "image" or "video"; poster is the still
-   shown before a video loads. */
+   Each slide has one or more versions. A slide with two or more versions shows a small
+   A / B switch in the top-left corner of the photo. A version can also name a "raw" file
+   (the same slide without the final edit); then a Final / Raw switch appears too, and it
+   applies to every slide at once. type is "image" or "video"; poster is the still shown
+   before a video loads. */
 const POST = {
   username: "maisondelafork",
   verified: true,
@@ -152,16 +154,39 @@ const POST = {
   ratio: "3:4",
   caption: "🤍",
   slides: [
-    { versions: [ { type: "image", src: "media/slide01.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide02.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide03.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide04.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide05.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide06.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide07.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide08.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide09.jpg" } ] },
-    { versions: [ { type: "image", src: "media/slide10.jpg" } ] }
+    { versions: [
+      { label: "A", type: "image", src: "media/slide01.jpg", raw: "media/slide01_raw.jpg" },
+      { label: "B", type: "image", src: "media/slide01b.jpg", raw: "media/slide01b_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide02.jpg", raw: "media/slide02_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide03.jpg", raw: "media/slide03_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide04.jpg", raw: "media/slide04_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide05.jpg", raw: "media/slide05_raw.jpg" },
+      { label: "B", type: "image", src: "media/slide05b.jpg", raw: "media/slide05b_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide06.jpg", raw: "media/slide06_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide07.jpg", raw: "media/slide07_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide08.jpg", raw: "media/slide08_raw.jpg" },
+      { label: "B", type: "image", src: "media/slide08b.jpg", raw: "media/slide08b_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide09.jpg", raw: "media/slide09_raw.jpg" }
+    ] },
+    { versions: [
+      { label: "A", type: "image", src: "media/slide10.jpg", raw: "media/slide10_raw.jpg" }
+    ] }
   ]
 };
 /* ========================================================================== */
@@ -186,13 +211,14 @@ const ICON = {
 
 const P = POST, N = P.slides.length;
 const pick = P.slides.map(() => 0);        // chosen version per slide
-let idx = 0, liked = false, bookmarked = false, soundOn = false, mode = 'post';
+let idx = 0, liked = false, bookmarked = false, soundOn = false, mode = 'post', showRaw = false;
 const narrowMQ = matchMedia('(max-width: 899px), (max-aspect-ratio: 4/5)');
-try { const m = localStorage.getItem('mdlf-mode'); if (m === 'post' || m === 'feed') mode = m; } catch(e) {}
+try { const m = localStorage.getItem('mdlf-mode'); if (m === 'post' || m === 'feed') mode = m; showRaw = localStorage.getItem('mdlf-raw') === '1'; } catch(e) {}
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ratioNum = r => { const [a,b] = String(r||'3:4').split(':').map(Number); return (a>0&&b>0) ? a/b : .75; };
-const cur = i => P.slides[i].versions[pick[i]];
+const cur = i => { const v = P.slides[i].versions[pick[i]]; return (showRaw && v.raw) ? Object.assign({}, v, {src: v.raw}) : v; };
+const anyRaw = P.slides.some(sl => sl.versions.some(v => v.raw));
 const effMode = () => narrowMQ.matches ? 'feed' : mode;
 const fmtCaption = t => esc(t).replace(/(^|\s)([#@][\p{L}\p{N}_.]+)/gu, '$1<span style="color:var(--ig-link)">$2</span>');
 
@@ -225,7 +251,7 @@ const mediaHTML = over => `<div class="media" id="media" aria-roledescription="c
   ${N>1 && !over ? '<div class="count" aria-live="polite"></div>' : ''}
   ${N>1 && over ? `<div class="dots over" aria-hidden="true">${dotsInner()}</div>` : ''}
   <button class="mute" type="button" aria-label="Turn sound on" hidden>${ICON.muted}</button>
-  <div class="vpick" id="vpick" role="group" aria-label="Slide version" hidden><span class="vpick-label">Version</span><span class="vpick-btns" id="vseg"></span></div>
+  <div class="vpick" id="vpick"><div class="vseg" id="vseg" role="group" aria-label="Slide version" hidden></div><div class="vseg" id="rseg" role="group" aria-label="Final or raw" hidden></div></div>
   <div class="burst">${ICON.bigheart}</div></div>`;
 
 function render(){
@@ -298,17 +324,29 @@ function syncMute(){
   mb.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
 }
 function versionBar(){
-  const vs = P.slides[idx].versions, bar = $('#vpick'), seg = $('#vseg');
-  if (vs.length < 2) { bar.hidden = true; seg.innerHTML = ''; return; }
-  bar.hidden = false;
-  seg.innerHTML = vs.map((v,k) => `<button type="button" data-v="${k}" aria-pressed="${k===pick[idx]}">${esc(v.label || 'V'+(k+1))}</button>`).join('');
+  const vs = P.slides[idx].versions, seg = $('#vseg'), rseg = $('#rseg');
+  if (vs.length < 2) { seg.hidden = true; seg.innerHTML = ''; }
+  else {
+    seg.hidden = false;
+    seg.innerHTML = vs.map((v,k) => `<button type="button" data-v="${k}" aria-pressed="${k===pick[idx]}" title="Version ${esc(v.label || k+1)}">${esc(v.label || 'V'+(k+1))}</button>`).join('');
+  }
+  const hasRaw = !!P.slides[idx].versions[pick[idx]].raw;
+  rseg.hidden = !(anyRaw && hasRaw);
+  rseg.innerHTML = `<button type="button" data-raw="0" aria-pressed="${!showRaw}" title="Final edit">Final</button><button type="button" data-raw="1" aria-pressed="${showRaw}" title="Raw photo, all slides">Raw</button>`;
 }
+function refreshSlide(i){ const el = media.querySelector(`.slide[data-i="${i}"]`); if (el) el.innerHTML = slideInner(i); }
 function onVersion(e){
   e.stopPropagation();
+  const r = e.target.closest('button[data-raw]');
+  if (r) {
+    const want = r.dataset.raw === '1'; if (want === showRaw) return;
+    showRaw = want; try { localStorage.setItem('mdlf-raw', showRaw ? '1' : '0'); } catch(_) {}
+    for (let i = 0; i < N; i++) refreshSlide(i);
+    update(idx); return;
+  }
   const b = e.target.closest('button[data-v]'); if (!b) return;
   const k = Number(b.dataset.v); if (k === pick[idx]) return;
-  pick[idx] = k;
-  const el = media.querySelector(`.slide[data-i="${idx}"]`); el.innerHTML = slideInner(idx);
+  pick[idx] = k; refreshSlide(idx);
   update(idx);
 }
 let ambFlip = 0;
